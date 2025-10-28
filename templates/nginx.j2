@@ -1,0 +1,33 @@
+server {
+    # Поддержка HTTPS
+    listen      443     ssl http2;
+    #listen  [::]:443    ssl;
+
+    # имя сервера
+    server_name {{ project_name }}.{{ domain_name }};
+
+    # SSL, кастомные страницы ошибок 403 и 404 и прочие общие конфиги
+    include     {{ nginx_sites_ssl }}/_ssl.conf;
+
+    add_header  X-Xss-Protection                "1; mode=block" always;
+
+    ##########################################
+
+    # Включаем логгирование
+    error_log   {{ nginx_log_dir }}/{{ project_name }}.{{ domain_name }}.error.log;
+    access_log  {{ nginx_log_dir }}/{{ project_name }}.{{ domain_name }}.access.log;
+
+    # Максимальный размер файла, который мы сможем загрузить и увеличенный буфер
+    client_max_body_size        32M;
+
+    ##########################################
+
+    # ROOT
+    location / {
+        proxy_pass http://{{ project_name }}:{{ gatus_port }}/;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        }    
+}

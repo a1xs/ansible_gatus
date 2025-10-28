@@ -1,0 +1,8 @@
+---
+# defaults
+
+domain_name: example.com
+gatus_port: 8080
+
+project_name: gatus
+docker_dir: /opt/docker

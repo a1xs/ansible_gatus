@@ -1,0 +1,11 @@
+---
+
+- name: restart nginx
+  ansible.builtin.service:
+    name: "{{ nginx_service }}"
+    state: restarted
+    
+- name: restart containers
+  community.docker.docker_compose_v2:
+    project_src: "{{ docker_dir }}/{{ project_name }}"
+    state: restarted
