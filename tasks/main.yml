@@ -60,6 +60,12 @@
     group: root
     mode: '0644'
     force: yes
+
+- name: Create simlink for hosts
+  ansible.builtin.file:
+    src: "{{ nginx_sites_available }}/{{ project_name }}.{{ domain_name }}"
+    dest: "{{ nginx_sites_enabled }}/{{ project_name }}.{{ domain_name }}"
+    state: link
   notify: restart nginx
 
 - name: Pull and start containers (Compose v2)

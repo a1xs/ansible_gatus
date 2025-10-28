@@ -3,7 +3,7 @@ galaxy_info:
   description: set gatus
   license: MIT
   min_ansible_version: 2.9
-dependencies:
-  - role: docker
-  - role: cloudflare-ssl-update
-  - role: nginx
+dependencies: {}
+  # - role: docker
+  # - role: cloudflare-ssl-update
+  # - role: nginx
