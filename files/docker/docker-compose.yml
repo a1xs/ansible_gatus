@@ -7,7 +7,6 @@ services:
       - ${PORT}:${PORT}
     environment:
       - GATUS_CONFIG_PATH=/config
-      - GATUS_LOG_LEVEL="INFO"
     volumes:
       - ./config:/config
     restart: unless-stopped

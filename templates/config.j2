@@ -1,8 +1,15 @@
 metrics: true
 debug: false
 ui:
-    header: Web Site
-    link: https://{{ domain_name }}/
-    buttons:
+  header: Web Site
+  link: https://{{ domain_name }}/
+  buttons:
     - name: "Site"
-        link: "https://{{ domain_name }}/"
+      link: "{{ domain_name }}"
+
+endpoints:
+  - name: "Homepage"
+    url: "{{ domain_name }}"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
