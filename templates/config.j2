@@ -5,11 +5,11 @@ ui:
   link: https://{{ domain_name }}/
   buttons:
     - name: "Site"
-      link: "{{ domain_name }}"
+      link: "https://{{ domain_name }}"
 
 endpoints:
   - name: "Homepage"
-    url: "{{ domain_name }}"
+    url: "https://{{ domain_name }}"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
