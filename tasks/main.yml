@@ -46,7 +46,7 @@
 - name: Deploy "{{ project_name }}" configuration
   ansible.builtin.template:
     src: config.j2
-    dest: "{{ docker_dir }}/{{ project_name }}/data/config.yaml"
+    dest: "{{ docker_dir }}/{{ project_name }}/config/config.yaml"
     owner: root
     group: root
     mode: '0644'
