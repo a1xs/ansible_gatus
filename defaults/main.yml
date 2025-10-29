@@ -6,3 +6,6 @@ gatus_port: 8080
 
 project_name: gatus
 docker_dir: /opt/docker
+
+# telegram_token:
+# telegram_chanel
