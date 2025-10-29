@@ -7,6 +7,16 @@ ui:
     - name: "Site"
       link: "https://{{ domain_name }}"
 
+alerting:
+  telegram:
+    token: "{{ telegram_token }}"
+    id: "{{ telegram_chanel }}"
+    default-alert:
+      description: "VPS {{ domain_name }}"
+      send-on-resolved: true
+      failure-threshold: 5
+      success-threshold: 5
+
 endpoints:
   - name: "Homepage"
     url: "https://{{ domain_name }}"
