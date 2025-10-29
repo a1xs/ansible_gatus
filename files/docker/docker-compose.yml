@@ -9,4 +9,5 @@ services:
       - GATUS_CONFIG_PATH=/config
     volumes:
       - ./config:/config
+      - "data:/data"
     restart: unless-stopped
