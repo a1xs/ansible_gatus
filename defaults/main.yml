@@ -7,5 +7,9 @@ gatus_port: 8080
 project_name: gatus
 docker_dir: /opt/docker
 
-# telegram_token:
-# telegram_chanel
+telegram_token: <YOUR TOKEN>
+telegram_chanel: <YOUR CHANEL>
+
+nginx_log_dir: /var/log/nginx
+nginx_sites_available: /etc/nginx/sites-available
+nginx_sites_enabled: /etc/nginx/sites-enabled
