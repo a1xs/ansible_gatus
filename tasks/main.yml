@@ -1,5 +1,5 @@
 ---
-# Install and configure 3x-ui
+# Install and configure gatus
 
 - name: Create docker directory if exists
   ansible.builtin.file:
@@ -52,6 +52,9 @@
     mode: '0644'
     force: yes
 
+- name: Check if nginx is installed
+  ansible.builtin.package_facts:
+
 - name: Deploy "{{ project_name }}.{{ domain_name }}"" nginx configuration
   ansible.builtin.template:
     src: nginx.j2
@@ -60,6 +63,7 @@
     group: root
     mode: '0644'
     force: yes
+  when: "'nginx' in ansible_facts.packages"
 
 - name: Create simlink for hosts
   ansible.builtin.file:
@@ -67,6 +71,7 @@
     dest: "{{ nginx_sites_enabled }}/{{ project_name }}.{{ domain_name }}"
     state: link
   notify: restart nginx
+  when: "'nginx' in ansible_facts.packages"
 
 - name: Pull and start containers (Compose v2)
   community.docker.docker_compose_v2:
