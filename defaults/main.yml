@@ -17,4 +17,4 @@ nginx_sites_enabled: /etc/nginx/sites-enabled
 transmission_user: "transmission"
 transmission_password: "transmission"
 
-3xui_uri_path: ""
+xray_panel_uri_path: ""
