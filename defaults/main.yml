@@ -13,3 +13,6 @@ telegram_chanel: <YOUR CHANEL>
 nginx_log_dir: /var/log/nginx
 nginx_sites_available: /etc/nginx/sites-available
 nginx_sites_enabled: /etc/nginx/sites-enabled
+
+transmission_user: "transmission"
+transmission_password: "transmission"
