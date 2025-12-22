@@ -25,7 +25,7 @@ endpoints:
     interval: 1m
     conditions:
       - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 300"
+      - "[RESPONSE_TIME] < 700"
       - "[CERTIFICATE_EXPIRATION] > 48h"
 
   - name: "HomeAssistant"
@@ -33,35 +33,35 @@ endpoints:
     interval: 1m
     conditions:
       - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 300"
+      - "[RESPONSE_TIME] < 700"
 
   - name: "Portainer"
     url: "https://portainer.{{ domain_name }}"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 300"
+      - "[RESPONSE_TIME] < 700"
 
   - name: "Transmission"
     url: "https://tm.{{ domain_name }}"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 300"
+      - "[RESPONSE_TIME] < 700"
 
   - name: "3x-UI"
     url: "https://internet.{{ domain_name }}/{{ xray_panel_uri_path }}"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 300"
+      - "[RESPONSE_TIME] < 700"
 
   - name: "ProxMox"
     url: "https://proxmox.{{ domain_name }}"
     interval: 1m
     conditions:
       - "[STATUS] == 200"
-      - "[RESPONSE_TIME] < 300"
+      - "[RESPONSE_TIME] < 700"
 
   - name: ping VPN proxy
     url: "icmp://10.0.10.2"
