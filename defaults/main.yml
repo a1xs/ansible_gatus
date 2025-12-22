@@ -18,3 +18,5 @@ transmission_user: "transmission"
 transmission_password: "transmission"
 
 xray_panel_uri_path: ""
+
+vps_ip: ""

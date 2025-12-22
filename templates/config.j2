@@ -1,11 +1,13 @@
 metrics: true
 debug: false
+
 ui:
   header: Web Site
   link: https://{{ domain_name }}/
   buttons:
     - name: "Site"
       link: "https://{{ domain_name }}"
+
 
 alerting:
   telegram:
@@ -23,3 +25,58 @@ endpoints:
     interval: 1m
     conditions:
       - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 300"
+      - "[CERTIFICATE_EXPIRATION] > 48h"
+
+  - name: "HomeAssistant"
+    url: "https://ha.{{ domain_name }}"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 300"
+
+  - name: "Portainer"
+    url: "https://portainer.{{ domain_name }}"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 300"
+
+  - name: "Transmission"
+    url: "https://tm.{{ domain_name }}"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 300"
+
+  - name: "3x-UI"
+    url: "https://internet.{{ domain_name }}/{{ xray_panel_uri_path }}"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 300"
+
+  - name: "ProxMox"
+    url: "https://proxmox.{{ domain_name }}"
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 300"
+
+  - name: ping VPN proxy
+    url: "icmp://10.0.10.2"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+
+  - name: ping VPN HomeAssistant
+    url: "icmp://10.0.10.3"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+
+  - name: ping Oracle Cloud
+    url: "icmp://{{ vps_ip }}"
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
